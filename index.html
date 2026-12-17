@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피아노 테크닉 자료 모음</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#22201c;--mut:#6d675e;--line:#e4dfd5;--card:#fff;--acc:#8a5a2b;--accbg:#f4ebe0;--claude:#eef3f8;--claudeb:#7d9bb8;--obs:#f3f6ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px}
+header{padding:28px 24px 12px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 4px;font-size:24px}
+.sub{color:var(--mut);font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+nav.tabs{display:flex;gap:6px;margin:14px 0 18px;border-bottom:1px solid var(--line)}
+nav.tabs button{border:0;background:none;padding:8px 14px;font:inherit;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent}
+nav.tabs button.on{color:var(--fg);border-color:var(--acc);font-weight:600}
+.panel{display:none}.panel.on{display:block}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.frow .lab{width:72px;color:var(--mut);font-size:13px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=search],select{font:inherit;font-size:14px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input[type=search]{min-width:240px}
+.count{color:var(--mut);font-size:13px;margin:6px 2px 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.item h3{margin:0 0 4px;font-size:16px;line-height:1.4}
+.item h3 a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.item h3 a:hover{border-color:var(--acc)}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:4px;background:var(--accbg);color:var(--acc)}
+.ev-실험{background:#e6f0e6;color:#2f6b35}.ev-교수법{background:#f3ece0;color:#80571f}.ev-개인{background:#efeaf4;color:#5d4a7a}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--mut)}
+.sum{margin:6px 0}
+.claude{background:var(--claude);border-left:3px solid var(--claudeb);padding:6px 10px;font-size:14px;border-radius:0 6px 6px 0;margin:8px 0}
+.claude b{color:#40607f;font-weight:600;font-size:12px;margin-right:6px}
+.obs{margin-top:8px}
+.obs textarea{width:100%;min-height:38px;font:inherit;font-size:14px;border:1px dashed #c9c3b6;border-radius:6px;padding:6px 9px;background:var(--obs);resize:vertical}
+.obs .ol{font-size:12px;color:var(--mut)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc)}
+.status{font-size:13px;color:var(--mut)}
+.issue{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.issue h3{margin:0 0 8px;font-size:16px}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.side{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.side .sl{font-weight:600;font-size:14px;margin-bottom:4px}
+.side a{display:block;font-size:13px;color:var(--acc);text-decoration:none;cursor:pointer}
+.legend{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.legend li{margin:2px 0}
+.hl{outline:2px solid var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>피아노 테크닉 자료 모음</h1>
+  <div class="sub">한 칸 = 자료 하나 · 직접 열어 본 자료만 · 요약은 자료 내용, 파란 칸은 Claude 해석</div>
+</header>
+<main>
+<nav class="tabs">
+  <button data-p="list" class="on">자료</button>
+  <button data-p="issues">방법 비교</button>
+  <button data-p="help">읽는 법</button>
+</nav>
+
+<section id="list" class="panel on">
+  <div class="filters">
+    <div class="frow"><span class="lab">테크닉</span><span id="ftags"></span></div>
+    <div class="frow"><span class="lab">종류</span><span id="ftype"></span></div>
+    <div class="frow"><span class="lab">근거</span><span id="fev"></span></div>
+    <div class="frow"><span class="lab">검색·정렬</span>
+      <input type="search" id="q" placeholder="제목·저자·내용 검색">
+      <select id="sort">
+        <option value="id">등록순</option>
+        <option value="year-desc">연도 최신순</option>
+        <option value="year-asc">연도 오래된순</option>
+        <option value="ev">근거 수준순</option>
+        <option value="title">제목순</option>
+      </select>
+      <label class="status"><input type="checkbox" id="onlyobs"> 내 관찰 있는 것만</label>
+    </div>
+  </div>
+  <div class="bar"><span class="status" id="st"></span></div>
+  <div class="count" id="count"></div>
+  <div id="items"></div>
+</section>
+
+<section id="issues" class="panel"><div id="issuebox"></div></section>
+
+<section id="help" class="panel">
+  <div class="legend">
+  <ul>
+    <li><b>근거 수준</b> — 실험 연구: 측정·실험 결과(리뷰 포함) / 교수법 전통·교본: 학파·전통·교본의 주장 / 연주자 개인 의견: 한 사람의 글·영상</li>
+    <li><b>열람</b> — 그 자료를 어디까지 직접 열어 봤는지. "초록만"이면 본문은 안 본 것.</li>
+    <li><b>파란 칸</b> — Claude의 해석. 자료가 말한 내용이 아님.</li>
+    <li><b>방법 비교</b> — 서로 다른 방법을 나란히 놓은 것. 어느 쪽이 맞다고 고르지 않음. 묶는 방식은 Claude가 정리.</li>
+    <li style="display:none"><b>내 관찰 저장</b> — 칸에 쓰면 이 브라우저에 임시 저장되고, [관찰 저장]을 누르면 같은 폴더의 <code>observations.js</code>를 덮어씀(크롬·엣지). 처음 한 번은 파일을 골라 줘야 함. 안 되면 [관찰 파일 내려받기]로 받아서 이 폴더에 덮어쓰면 됨.</li>
+  </ul>
+  </div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script src="observations.js"></script>
+<script>
+(function(){
+const DATA = window.TECH_DATA||[], TAGS=window.TECH_TAGS||[], ISSUES=window.TECH_ISSUES||[];
+const TYPES=["논문","교본","글","영상"], EVS=["실험 연구","교수법 전통·교본","연주자 개인 의견"];
+const LSK="pianoTechObsDraft";
+let obs = Object.assign({}, window.TECH_OBS||{});
+try{ const d=JSON.parse(localStorage.getItem(LSK)||"null"); if(d&&d.obs){ for(const k in d.obs){ if(d.obs[k]!==(obs[k]||"")) obs[k]=d.obs[k]; } } }catch(e){}
+const st={tags:new Set(),type:new Set(),ev:new Set(),q:"",sort:"id",onlyobs:false};
+let dirty=false, fh=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(box,list,set){
+  box.innerHTML="";
+  list.forEach(v=>{const b=document.createElement("button");b.className="chip";b.textContent=v;
+    b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);b.classList.toggle("on");render();};box.appendChild(b);});
+}
+chips($("#ftags"),TAGS,st.tags);chips($("#ftype"),TYPES,st.type);chips($("#fev"),EVS,st.ev);
+$("#q").oninput=e=>{st.q=e.target.value.trim().toLowerCase();render();};
+$("#sort").onchange=e=>{st.sort=e.target.value;render();};
+$("#onlyobs").onchange=e=>{st.onlyobs=e.target.checked;render();};
+function evc(e){return e.startsWith("실험")?"ev-실험":e.startsWith("교수법")?"ev-교수법":"ev-개인";}
+function render(){
+  let r=DATA.filter(d=>{
+    if(st.tags.size && !d.tags.some(t=>st.tags.has(t))) return false;
+    if(st.type.size && !st.type.has(d.type)) return false;
+    if(st.ev.size && !st.ev.has(d.evidence)) return false;
+    if(st.onlyobs && !(obs[d.id]||"").trim()) return false;
+    if(st.q){const h=[d.title,d.author,d.summary,d.claude,obs[d.id]].join(" ").toLowerCase(); if(!h.includes(st.q)) return false;}
+    return true;});
+  const s=st.sort;
+  r.sort((a,b)=> s==="year-desc"?(b.year||0)-(a.year||0): s==="year-asc"?(a.year||9999)-(b.year||9999):
+    s==="ev"?EVS.indexOf(a.evidence)-EVS.indexOf(b.evidence): s==="title"?a.title.localeCompare(b.title): a.id.localeCompare(b.id));
+  $("#count").textContent=`${r.length}건 / 전체 ${DATA.length}건`;
+  $("#items").innerHTML=r.map(d=>`
+  <div class="item" id="it-${d.id}">
+    <h3><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a></h3>
+    <div class="meta"><span>${d.id}</span><span class="badge">${esc(d.type)}</span><span>${esc(d.author)}</span><span>${d.year??"연도 미표기"}</span>
+      <span class="badge ${evc(d.evidence)}">${esc(d.evidence)}</span><span>열람: ${esc(d.scope)}</span>${d.trans?`<a href="${encodeURI(d.trans)}" target="_blank" style="color:#8a5a2b">번역 보기</a>`:""}</div>
+    <div class="tags">${d.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <div class="sum">${esc(d.summary)}</div>
+    ${d.claude?`<div class="claude"><b>Claude 해석</b>${esc(d.claude)}</div>`:""}
+    ${(obs[d.id]||"").trim()?`<div class="obs"><div class="ol">관찰</div><div style="background:var(--obs);border-radius:6px;padding:6px 9px;font-size:14px;white-space:pre-wrap">${esc(obs[d.id])}</div></div>`:""}
+  </div>`).join("");
+  document.querySelectorAll("#items textarea").forEach(t=>t.oninput=()=>{obs[t.dataset.id]=t.value;dirty=true;
+    try{localStorage.setItem(LSK,JSON.stringify({obs,at:Date.now()}));}catch(e){} $("#st").textContent="저장 안 된 변경 있음";});
+}
+function obsFile(){const clean={};for(const k in obs){if((obs[k]||"").trim())clean[k]=obs[k];}
+  return "// 내 관찰 — 페이지의 [관찰 저장] 버튼이 이 파일을 덮어씀. Claude는 이 파일을 건드리지 않음.\nwindow.TECH_OBS = "+JSON.stringify(clean,null,2)+";\n";}
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+// tabs
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p));});
+// issues
+const byId=Object.fromEntries(DATA.map(d=>[d.id,d]));
+const techs=[...new Set(ISSUES.map(i=>i.tech))];
+$("#issuebox").innerHTML = (techs.length?"":"<p class='status'>아직 없음</p>") + techs.map(t=>`<h2 style="font-size:18px">${esc(t)}</h2>`+
+  ISSUES.filter(i=>i.tech===t).map(i=>`<div class="issue"><h3>${esc(i.title)}</h3><div class="sides">`+
+   i.sides.map(s=>`<div class="side"><div class="sl">${esc(s.label)}</div>`+s.ids.map(id=>byId[id]?`<a data-go="${id}">${id} · ${esc(byId[id].author)} (${byId[id].year??"-"})</a>`:"").join("")+`</div>`).join("")+
+   `</div>${i.note?`<div class="claude"><b>Claude 해석</b>${esc(i.note)}</div>`:""}</div>`).join("")).join("")
+  + `<p class="status">비교 묶음은 Claude가 정리한 것.</p>`;
+document.querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>{
+  document.querySelector('nav.tabs button[data-p="list"]').click();
+  st.tags.clear();st.type.clear();st.ev.clear();st.q="";$("#q").value="";document.querySelectorAll(".chip.on").forEach(c=>c.classList.remove("on"));render();
+  const el=document.getElementById("it-"+a.dataset.go); if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),1800);}});
+render();
+})();
+</script>
+</body>
+</html>
